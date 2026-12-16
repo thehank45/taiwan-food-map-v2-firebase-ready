@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172d2a">
+  <title>島嶼食光｜台灣美食地圖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a class="logo" href="#"><span class="logo-mark">島</span><span>島嶼食光<small>TAIWAN FOOD JOURNAL</small></span></a>
+    <div class="nav-links">
+      <a href="#explore">美食地圖</a>
+      <a href="#directory">縣市索引 <span class="nav-saved-pill" id="nav-saved-count">0</span></a>
+      <a href="#community">美食聊天室</a>
+    </div>
+    <a class="nav-cta" href="#explore">開始探索 <span>↗</span></a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-text">
+      <div class="eyebrow"><span></span> A JOURNEY THROUGH TAIWAN</div>
+      <h1>一座島，<br><em>千百種好味道。</em></h1>
+      <p>從城市巷弄到山海小鎮，點開縣市，收藏屬於台灣的美食風景。</p>
+      <div class="hero-actions">
+        <a class="hero-link" href="#explore">探索台灣味 <b>↓</b></a>
+        <button type="button" id="random-food-btn" class="hero-dice-btn">🎲 今天吃什麼？</button>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-seal">TASTE<br><b>TAIWAN</b><br>島嶼食記・2026</div>
+      <div class="hero-note">LOCAL<br>FLAVORS<br><span>✳</span></div>
+    </div>
+    <div class="hero-bottom"><span>24°N 121°E</span><span>台灣・美食・旅行</span><span>SCROLL TO DISCOVER ↓</span></div>
+  </header>
+
+  <main>
+    <section class="explore-section section-wrap" id="explore">
+      <div class="section-heading">
+        <div><div class="eyebrow dark">01 / INTERACTIVE ATLAS</div><h2>點一座縣市，<em>遇見一道風味。</em></h2></div>
+        <p>選擇地區，或直接點擊地圖上的縣市。<br>每一塊地圖，都是一段美食故事。</p>
+      </div>
+      <div class="region-pills" id="region-pills">
+        <button class="region-pill active" data-region="north"><i>✳</i> 北部 <small>NORTH</small></button>
+        <button class="region-pill" data-region="central"><i>✳</i> 中部 <small>CENTRAL</small></button>
+        <button class="region-pill" data-region="south"><i>✳</i> 南部 <small>SOUTH</small></button>
+        <button class="region-pill" data-region="east"><i>✳</i> 東部 <small>EAST & ISLANDS</small></button>
+      </div>
+
+      <div class="atlas-layout">
+        <div class="map-card">
+          <div class="map-card-head">
+            <div><span class="live-dot"></span> TAIWAN COUNTY MAP</div>
+            <div class="map-head-actions">
+              <button type="button" id="reset-map-btn" class="map-mini-btn">↺ 重置視角</button>
+              <button type="button" id="map-random-btn" class="map-mini-btn map-accent-btn">🎲 隨機抽味</button>
+              <button type="button" class="map-mini-btn" data-jump-county="澎湖縣">澎湖</button>
+              <button type="button" class="map-mini-btn" data-jump-county="金門縣">金門</button>
+              <button type="button" class="map-mini-btn" data-jump-county="連江縣">馬祖</button>
+              <span class="map-hint-text">可點擊縣市</span>
+            </div>
+          </div>
+          <div id="taiwan-map" role="img" aria-label="台灣縣市互動地圖"><div class="map-loading"></div></div>
+          <div class="map-legend"><span><i class="legend-dot north-dot"></i>北部</span><span><i class="legend-dot central-dot"></i>中部</span><span><i class="legend-dot south-dot"></i>南部</span><span><i class="legend-dot east-dot"></i>東部／離島</span></div>
+          <p class="map-source">行政界線資料：內政部國土測繪中心開放資料。地圖載入需連線。</p>
+        </div>
+        <aside class="county-sidebar">
+          <div class="sidebar-top"><span class="eyebrow dark">CHOOSE A COUNTY</span><h3 id="region-title">北部縣市</h3><p>也可以從下方清單選擇目的地。</p></div>
+          <div class="county-list" id="county-list"></div>
+          <div class="sidebar-foot"><span>目前選擇</span><strong id="selected-county">台北市</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="food-section section-wrap" id="food">
+      <div class="food-section-head"><div><div class="eyebrow dark">02 / LOCAL SIGNATURE</div><h2>今日的<em>在地滋味</em></h2></div><div class="food-counter" id="food-counter">01 <span>/ 22</span></div></div>
+      <article class="food-feature" id="food-feature-card">
+        <div class="food-image-wrap"><img id="food-image" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1400&q=85" alt="台灣在地美食"><div class="image-caption">A TASTE OF PLACE <span>✳</span></div></div>
+        <div class="food-copy">
+          <div class="food-meta"><span id="food-region">NORTH · 北部</span><span id="food-best-time">BEST TIME · 日常巷弄</span></div>
+          <div class="food-title-row">
+            <h3 id="food-name">台北市・滷肉飯</h3>
+            <button type="button" id="bookmark-food-btn" class="bookmark-btn" aria-pressed="false">☆ 加入口袋名單</button>
+          </div>
+          <p class="food-description" id="food-description">醬香濃郁的滷肉搭配熱騰騰白飯，是台灣最具代表性的日常美味。</p>
+          <div class="food-encore" id="food-encore"><strong>同場加映：</strong><span id="food-encore-text">胡椒餅與傳統豆漿油條</span></div>
+          <div class="food-tags"><span id="food-tag1">經典小吃</span><span id="food-tag2">巷弄日常</span></div>
+          <div class="food-note"><b>✳ 在地小筆記</b><p id="food-tip">走進傳統市場與巷弄小店，感受每家店獨有的家傳風味。</p></div>
+          <div class="food-controls"><button id="prev-county" class="text-btn">← 上一縣市</button><button id="next-county" class="next-btn">下一縣市 <span>→</span></button></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="directory-section section-wrap" id="directory">
+      <div class="section-heading"><div><div class="eyebrow dark">03 / THE FOOD DIRECTORY</div><h2>全台美食<em>口袋名單</em></h2></div><p>一次瀏覽全台 22 個縣市與離島，<br>點選卡片即可跳到美食介紹，也可收藏想吃的味道。</p></div>
+
+      <div class="saved-panel" id="saved-panel">
+        <div class="saved-panel-head">
+          <div>
+            <strong>★ 我的想去吃口袋名單（<span id="saved-count">0</span> / 22）</strong>
+            <span class="foodie-rank-badge" id="foodie-rank-badge">🏅 尋味新手</span>
+            <small id="saved-panel-hint">點擊美食卡片的「加入口袋名單」即可收藏</small>
+          </div>
+          <button type="button" id="clear-saved-btn" class="saved-clear-btn" style="display: none;">清空收藏</button>
+        </div>
+        <div class="saved-progress-track" aria-hidden="true">
+          <div class="saved-progress-fill" id="saved-progress-fill" style="width: 0%;"></div>
+        </div>
+        <div class="saved-chips" id="saved-chips"></div>
+      </div>
+
+      <div class="directory-toolbar" id="directory-toolbar">
+        <input type="search" id="food-search-input" class="directory-search" placeholder="搜尋縣市、美食、同場加映或關鍵字（例如：牛肉湯、蔥油餅、伴手禮）...">
+        <div class="directory-filter-tags" id="directory-filter-tags"></div>
+      </div>
+
+      <div class="directory-grid" id="directory-grid"></div>
+    </section>
+
+    <section class="community-section section-wrap" id="community">
+      <div class="community-intro"><div class="eyebrow">04 / FOOD COMMUNITY</div><h2>好味道，<br><em>值得一起分享。</em></h2><p>把你的私房店家、旅行美食與下一站口袋名單，分享給所有愛吃的人。</p><div class="community-decoration">食<br>✳<br>記</div></div>
+      <div class="chat-card">
+        <div class="chat-head"><div><span class="live-dot"></span><strong>島民美食交流所</strong><small id="chat-status">本機展示模式</small></div><span class="chat-count">LIVE CHAT</span></div>
+        <div id="admin-controls" style="padding: 8px 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+          <button type="button" id="admin-login-btn">管理員登入</button>
+          <button type="button" id="admin-logout-btn" style="display: none;">登出</button>
+          <button type="button" id="clear-chat-btn" style="display: none; background: #b91c1c; color: #fff;">
+            清空聊天室
+          </button>
+          <span id="admin-status" style="font-size: 12px; opacity: 0.8;"></span>
+        </div>
+        <div class="chat-messages" id="chat-messages"><div class="system-message">歡迎來到島民美食交流所！分享你的美食發現吧。</div></div>
+        <form class="chat-form" id="chat-form"><input id="chat-name" maxlength="16" placeholder="暱稱" required><input id="chat-input" maxlength="300" placeholder="今天吃到什麼好料？" required><button type="submit">送出訊息 ↗</button></form>
+        <div class="chat-foot">請友善交流，愛大家。</div>
+      </div>
+    </section>
+  </main>
+  <footer><a class="logo footer-logo" href="#"><span class="logo-mark">島</span><span>島嶼食光<small>TAIWAN FOOD JOURNAL</small></span></a><span>把台灣的好味道，記錄下來；帶您走回兒時那段回憶。</span><span>© 2026 ISLAND FOOD JOURNAL</span></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
