@@ -1074,3 +1074,420 @@ $("chat-form")?.addEventListener("submit", async (e) => {
     console.error(err);
   }
 });
+
+// ========================================
+// 修正版：幫我尋找美食
+// ========================================
+
+document.addEventListener("click", function (event) {
+
+  const button = event.target.closest("#recommend-btn");
+
+  if (!button) return;
+
+  const select = document.getElementById("taste-select");
+  const result = document.getElementById("recommend-result");
+
+  if (!select || !result) {
+    alert("找不到推薦區塊，請檢查 HTML 的 ID。");
+    return;
+  }
+
+  // 取得選擇的美食類型
+  const choice = select.value;
+
+  // 分類美食
+  function getCategory(data) {
+    const text = [
+      data.food || "",
+      data.encore || "",
+      data.desc || ""
+    ].join(" ");
+
+    if (/冰|餅|糕|糖|奶茶|甜|飲品/.test(text)) {
+      return "sweet";
+    }
+
+    if (/湯|粥|羹|麵線/.test(text)) {
+      return "soup";
+    }
+
+    if (/飯|便當|米粉|粄條/.test(text)) {
+      return "rice";
+    }
+
+    return "snack";
+  }
+
+  // 篩選符合條件的美食
+  const foods = Object.entries(FOOD).filter(([name, data]) => {
+    return choice === "all" || getCategory(data) === choice;
+  });
+
+  if (foods.length === 0) {
+    result.textContent = "目前沒有符合條件的美食！";
+    return;
+  }
+
+  // 隨機抽出一道美食
+  const [county, data] =
+    foods[Math.floor(Math.random() * foods.length)];
+
+  // 清空舊結果
+  result.innerHTML = "";
+
+  const title = document.createElement("h3");
+  title.textContent = county + "・" + data.food;
+
+  const description = document.createElement("p");
+  description.textContent = data.desc || "探索這道在地美食！";
+
+  const tip = document.createElement("p");
+  tip.textContent = "推薦搭配：" + (data.encore || "在地特色小吃");
+
+  const openButton = document.createElement("button");
+  openButton.type = "button";
+  openButton.textContent = "查看這道美食 →";
+
+  openButton.addEventListener("click", function () {
+    selectCounty(county, true);
+
+    document.getElementById("food")
+      ?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  result.append(title, description, tip, openButton);
+
+  console.log("美食推薦成功：", county, data.food);
+});
+
+/* =====================================
+   TAIWAN FOOD GAMES
+   美食猜猜樂 / 記憶翻牌 / 美食扭蛋
+===================================== */
+(function () {
+  "use strict";
+
+  const modal = document.getElementById("game-modal");
+  const openBtn = document.getElementById("open-games-btn");
+  const closeBtn = document.getElementById("close-games-btn");
+
+  if (!modal || !openBtn || !closeBtn) {
+    console.warn("美食遊戲 HTML 元件不存在，請先加入遊戲 HTML。");
+    return;
+  }
+
+  const $ = id => document.getElementById(id);
+
+  let quizScore = 0;
+  let currentAnswer = "";
+  let quizAnswered = false;
+
+  let memoryCards = [];
+  let flippedCards = [];
+  let matchedPairs = 0;
+  let memoryLocked = false;
+
+  const foodEmojis = ["🍜", "🥟", "🍡", "🍚", "🍰", "🧋"];
+
+  function getFoodData() {
+    if (typeof FOOD === "undefined" || !FOOD) return [];
+
+    return Object.entries(FOOD).map(([county, data]) => {
+      if (typeof data === "string") {
+        return {
+          county,
+          food: data,
+          encore: "",
+          tip: ""
+        };
+      }
+
+      data = data || {};
+
+      return {
+        county,
+        food: Array.isArray(data.food)
+          ? data.food.join("、")
+          : (data.food || data.name || "在地特色美食"),
+        encore: data.encore || "",
+        tip: data.tip || ""
+      };
+    }).filter(item => item.county);
+  }
+
+  function randomItem(array) {
+    return array[Math.floor(Math.random() * array.length)];
+  }
+
+  // 開啟與關閉遊戲
+  openBtn.addEventListener("click", () => {
+    modal.classList.add("show");
+    document.body.style.overflow = "hidden";
+  });
+
+  closeBtn.addEventListener("click", closeGame);
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) closeGame();
+  });
+
+  function closeGame() {
+    modal.classList.remove("show");
+    document.body.style.overflow = "";
+  }
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeGame();
+  });
+
+  // 遊戲切換
+  document.querySelectorAll(".game-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".game-tab").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      document.querySelectorAll(".game-content").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      tab.classList.add("active");
+      const target = $("game-" + tab.dataset.game);
+
+      if (target) target.classList.add("active");
+    });
+  });
+
+  // =====================================
+  // 1. 縣市美食猜猜樂
+  // =====================================
+
+  function startQuiz() {
+    const data = getFoodData();
+
+    if (data.length < 4) {
+      $("quiz-question").textContent = "目前美食資料不足，無法開始遊戲。";
+      $("quiz-hint").textContent = "請確認 FOOD 資料是否正常載入。";
+      $("quiz-options").innerHTML = "";
+      return;
+    }
+
+    quizAnswered = false;
+
+    const answer = randomItem(data);
+    currentAnswer = answer.county;
+
+    const clue = answer.encore || answer.tip || answer.food;
+
+    $("quiz-question").textContent =
+      "以下提示最有可能是哪個縣市？";
+
+    $("quiz-hint").textContent = "💡 " + clue;
+    $("quiz-score").textContent = "得分：" + quizScore;
+    $("quiz-feedback").textContent = "";
+
+    const wrongAnswers = data
+      .filter(item => item.county !== currentAnswer)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 3);
+
+    const options = [answer, ...wrongAnswers]
+      .sort(() => Math.random() - 0.5);
+
+    $("quiz-options").innerHTML = "";
+
+    options.forEach(item => {
+      const button = document.createElement("button");
+      button.className = "quiz-option";
+      button.textContent = item.county;
+
+      button.addEventListener("click", () => {
+        answerQuiz(button, item.county);
+      });
+
+      $("quiz-options").appendChild(button);
+    });
+
+    $("quiz-next").textContent = "下一題";
+  }
+
+  function answerQuiz(button, selected) {
+    if (quizAnswered) return;
+
+    quizAnswered = true;
+
+    const buttons = $("quiz-options").querySelectorAll("button");
+
+    buttons.forEach(item => {
+      item.disabled = true;
+
+      if (item.textContent === currentAnswer) {
+        item.classList.add("correct");
+      }
+    });
+
+    if (selected === currentAnswer) {
+      quizScore += 10;
+      $("quiz-feedback").textContent = "🎉 答對了！獲得 10 分！";
+      $("quiz-feedback").style.color = "#36834d";
+
+      // 答對後嘗試收藏縣市
+      try {
+        if (typeof toggleSaveCounty === "function") {
+          if (typeof isCountySaved !== "function" ||
+              !isCountySaved(currentAnswer)) {
+            toggleSaveCounty(currentAnswer);
+          }
+        }
+      } catch (error) {
+        console.warn("收藏縣市功能未能執行：", error);
+      }
+    } else {
+      button.classList.add("wrong");
+      $("quiz-feedback").textContent =
+        "再接再厲！正確答案是「" + currentAnswer + "」";
+      $("quiz-feedback").style.color = "#bd5555";
+    }
+
+    $("quiz-score").textContent = "得分：" + quizScore;
+  }
+
+  $("quiz-next").addEventListener("click", startQuiz);
+
+  // =====================================
+  // 2. 美食記憶翻牌
+  // =====================================
+
+  function startMemory() {
+    const grid = $("memory-grid");
+
+    const cards = [...foodEmojis, ...foodEmojis]
+      .map((emoji, index) => ({
+        emoji,
+        id: index
+      }))
+      .sort(() => Math.random() - 0.5);
+
+    memoryCards = cards;
+    flippedCards = [];
+    matchedPairs = 0;
+    memoryLocked = false;
+
+    $("memory-count").textContent = "配對：0 / 6";
+    grid.innerHTML = "";
+
+    cards.forEach((card, index) => {
+      const button = document.createElement("button");
+
+      button.className = "memory-card";
+      button.textContent = "❓";
+      button.dataset.index = index;
+
+      button.addEventListener("click", () => {
+        flipCard(button, card);
+      });
+
+      grid.appendChild(button);
+    });
+  }
+
+  function flipCard(button, card) {
+    if (
+      memoryLocked ||
+      button.classList.contains("flipped") ||
+      button.classList.contains("matched")
+    ) return;
+
+    button.textContent = card.emoji;
+    button.classList.add("flipped");
+
+    flippedCards.push({ button, card });
+
+    if (flippedCards.length === 2) {
+      memoryLocked = true;
+
+      const [first, second] = flippedCards;
+
+      if (first.card.emoji === second.card.emoji) {
+        first.button.classList.add("matched");
+        second.button.classList.add("matched");
+
+        first.button.classList.remove("flipped");
+        second.button.classList.remove("flipped");
+
+        matchedPairs++;
+
+        $("memory-count").textContent =
+          "配對：" + matchedPairs + " / 6";
+
+        flippedCards = [];
+        memoryLocked = false;
+
+        if (matchedPairs === 6) {
+          setTimeout(() => {
+            alert("🎉 恭喜！你完成所有美食配對！");
+          }, 300);
+        }
+      } else {
+        setTimeout(() => {
+          first.button.textContent = "❓";
+          second.button.textContent = "❓";
+
+          first.button.classList.remove("flipped");
+          second.button.classList.remove("flipped");
+
+          flippedCards = [];
+          memoryLocked = false;
+        }, 850);
+      }
+    }
+  }
+
+  $("memory-restart").addEventListener("click", startMemory);
+
+  // =====================================
+  // 3. 今日美食扭蛋
+  // =====================================
+
+  $("gacha-spin").addEventListener("click", () => {
+    const data = getFoodData();
+
+    if (!data.length) {
+      $("gacha-name").textContent = "找不到美食資料！";
+      return;
+    }
+
+    const button = $("gacha-spin");
+    const ball = $("gacha-result");
+
+    button.disabled = true;
+    ball.classList.add("spinning");
+
+    $("gacha-name").textContent = "正在尋找今日美食……";
+    $("gacha-county").textContent = "";
+
+    setTimeout(() => {
+      const result = randomItem(data);
+
+      ball.classList.remove("spinning");
+      ball.textContent = randomItem(foodEmojis);
+
+      $("gacha-name").textContent = result.food;
+      $("gacha-county").textContent =
+        "📍 推薦縣市：" + result.county;
+
+      button.disabled = false;
+
+      // 抽出美食後切換到該縣市
+      button.textContent = "再抽一次";
+
+      button.dataset.county = result.county;
+    }, 1000);
+  });
+
+  // 初始化
+  startMemory();
+
+  console.log("🎮 島嶼美食小遊戲已載入！");
+})();

@@ -141,6 +141,95 @@
   </main>
   <footer><a class="logo footer-logo" href="#"><span class="logo-mark">島</span><span>島嶼食光<small>TAIWAN FOOD JOURNAL</small></span></a><span>把台灣的好味道，記錄下來；帶您走回兒時那段回憶。</span><span>© 2026 ISLAND FOOD JOURNAL THEHANK45 G6</span></footer>
 
+<section class="recommend-section section-wrap" id="recommend">
+  <h2>今天想吃什麼？</h2>
+
+  <select id="taste-select">
+    <option value="all">全部美食</option>
+    <option value="rice">米飯／主食</option>
+    <option value="snack">小吃／點心</option>
+    <option value="sweet">甜點／飲品</option>
+    <option value="soup">湯品／暖食</option>
+  </select>
+
+  <button type="button" id="recommend-btn">
+    幫我尋找美食
+  </button>
+
+  <div id="recommend-result">
+    按下按鈕，開始尋找美食！
+  </div>
+</section>
+
+<!-- 美食小遊戲入口 -->
+<section class="games-entry" id="games">
+  <div class="games-entry-content">
+    <span class="games-tag">TAIWAN FOOD GAMES</span>
+    <h2>來玩點台灣味！</h2>
+    <p>用遊戲探索台灣各地特色美食。</p>
+    <button id="open-games-btn" class="games-open-btn">
+      🎮 開始美食遊戲
+    </button>
+  </div>
+</section>
+
+<!-- 遊戲視窗 -->
+<div id="game-modal" class="game-modal">
+  <div class="game-panel">
+    <button id="close-games-btn" class="game-close">✕</button>
+
+    <div class="game-heading">
+      <span>ISLAND FOOD GAMES</span>
+      <h2>島嶼美食遊樂園</h2>
+      <p>一起探索台灣的美味！</p>
+    </div>
+
+    <div class="game-tabs">
+      <button class="game-tab active" data-game="quiz">美食猜猜樂</button>
+      <button class="game-tab" data-game="memory">記憶翻牌</button>
+      <button class="game-tab" data-game="spin">美食扭蛋</button>
+    </div>
+
+    <!-- 猜猜樂 -->
+    <div class="game-content active" id="game-quiz">
+      <div class="game-info">
+        <span>🍜 美食知識挑戰</span>
+        <span id="quiz-score">得分：0</span>
+      </div>
+      <h3 id="quiz-question">準備好挑戰了嗎？</h3>
+      <p id="quiz-hint">根據提示猜猜這是哪個縣市！</p>
+      <div id="quiz-options" class="quiz-options"></div>
+      <p id="quiz-feedback"></p>
+      <button id="quiz-next" class="game-action-btn">開始挑戰</button>
+    </div>
+
+    <!-- 記憶翻牌 -->
+    <div class="game-content" id="game-memory">
+      <div class="game-info">
+        <span>🧠 美食記憶挑戰</span>
+        <span id="memory-count">配對：0 / 6</span>
+      </div>
+      <p>找出相同的美食卡片！</p>
+      <div id="memory-grid" class="memory-grid"></div>
+      <button id="memory-restart" class="game-action-btn">重新開始</button>
+    </div>
+
+    <!-- 美食扭蛋 -->
+    <div class="game-content" id="game-spin">
+      <div class="gacha-machine">
+        <div class="gacha-ball" id="gacha-result">🍡</div>
+        <h3>今天吃什麼？</h3>
+        <p id="gacha-name">讓美食扭蛋幫你決定！</p>
+        <p id="gacha-county"></p>
+        <button id="gacha-spin" class="game-action-btn">
+          ✨ 抽出今日美食
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
