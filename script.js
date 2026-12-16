@@ -1,26 +1,23 @@
-// ===== 台灣縣市美食資料 =====
-// 圖片使用線上圖片網址；正式發表前建議換成自行拍攝或有授權的照片。
-const FALLBACK_FOOD_IMG =
-  "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1400&q=85";
-
 const FOOD = {
-  "臺北市": {
-    region: "north",
-    food: "滷肉飯",
-    bestTime: "全天候・巷弄日常",
-    encore: "胡椒餅與傳統豆漿油條",
-    desc: "醬香濃郁的滷肉搭配熱騰騰白飯，是台灣最具代表性的日常美味。",
-    img: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1400&q=85",
-    tags: ["經典小吃", "巷弄日常"],
-    tip: "走進傳統市場與巷弄小店，感受每家店獨有的家傳風味。"
-  },
+ 
+"臺北市": {
+  region: "north",
+  food: "滷肉飯",
+  bestTime: "全天候・巷弄日常",
+  encore: "胡椒餅與傳統豆漿油條",
+  desc: "醬香濃郁的滷肉搭配熱騰騰白飯，是台灣最具代表性的日常美味。",
+  img: "images/taipei.jpg",
+  tags: ["經典小吃", "巷弄日常"],
+  tip: "走進傳統市場與巷弄小店，感受每家店獨有的家傳風味。"
+},
+
   "新北市": {
     region: "north",
     food: "淡水阿給",
     bestTime: "午後散步・老街時光",
     encore: "淡水魚丸湯與鐵蛋",
     desc: "油豆腐包入冬粉，以魚漿封口，再淋上甜辣醬，是淡水經典小吃。",
-    img: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=85",
+    img:"images/new-taipei.jpg",
     tags: ["淡水名物", "古早滋味"],
     tip: "到淡水老街散步，搭配魚丸湯一起品嚐。"
   },
@@ -30,7 +27,7 @@ const FOOD = {
     bestTime: "傍晚到深夜・廟口夜市",
     encore: "泡泡冰與鼎邊趖",
     desc: "炸至金黃的麵包夾入火腿、滷蛋與小黃瓜，口感豐富。",
-    img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=1400&q=85",
+    img: "images/keelung.jpg",
     tags: ["夜市美食", "港都點心"],
     tip: "逛基隆廟口夜市，感受港都熱鬧的小吃文化。"
   },
@@ -40,7 +37,7 @@ const FOOD = {
     bestTime: "假日走春・老街下午茶",
     encore: "花生糖與客家湯圓",
     desc: "以滷汁慢煮入味，豆香與醬香交織，是大溪常見的在地風味。",
-    img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1400&q=85",
+    img: "images/taoyuan.jpg",
     tags: ["在地伴手禮", "滷香豆製品"],
     tip: "走訪大溪老街，別忘了比較不同店家的滷味特色。"
   },
@@ -50,7 +47,7 @@ const FOOD = {
     bestTime: "午晚餐・風城暖食",
     encore: "手工新竹貢丸湯",
     desc: "米粉炒得乾爽有彈性，常搭配肉絲、香菇與蝦米。",
-    img: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1400&q=85",
+    img: "images/hisinchu-city.jpg",
     tags: ["米食代表", "香氣十足"],
     tip: "可搭配貢丸湯，體驗新竹經典組合。"
   },
@@ -60,7 +57,7 @@ const FOOD = {
     bestTime: "午餐・客庄聚落",
     encore: "東方美人茶與擂茶",
     desc: "滑嫩粄條搭配油蔥、肉燥與豆芽，是客庄常見的家常味。",
-    img: "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=1400&q=85",
+    img: "images/hisnchu.jpg",
     tags: ["客家料理", "米香滑順"],
     tip: "到客庄聚落尋找傳統市場裡的粄條老店。"
   },
@@ -70,7 +67,7 @@ const FOOD = {
     bestTime: "早午餐・山城小鎮",
     encore: "草莓點心與肚臍餅",
     desc: "粄條、菜包與各式米食展現客家飲食文化與惜食精神。",
-    img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1400&q=85",
+    img: "images/miaoli.jpg",
     tags: ["客家風味", "米食文化"],
     tip: "可安排客庄小旅行，認識米食背後的生活文化。"
   },
@@ -80,7 +77,7 @@ const FOOD = {
     bestTime: "午後茶點・伴手禮巡禮",
     encore: "珍珠奶茶與大麵羹",
     desc: "外皮層層酥鬆，內餡麥芽甜香，是台中知名伴手禮。",
-    img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=85",
+    img: "images/taichung.jpg",
     tags: ["人氣伴手禮", "酥香甜點"],
     tip: "走訪市區糕餅老店，感受不同餅皮與內餡比例。"
   },
@@ -90,7 +87,7 @@ const FOOD = {
     bestTime: "午茶到晚餐・老街小吃",
     encore: "爌肉飯與鹿港牛舌餅",
     desc: "外皮Q彈，內餡常見豬肉與筍丁，搭配醬汁及蒜泥。",
-    img: "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=1400&q=85",
+    img: "images/chungha.jpg",
     tags: ["地方小吃", "外Q內香"],
     tip: "可比較油炸與清蒸等不同作法的口感差異。"
   },
@@ -100,7 +97,7 @@ const FOOD = {
     bestTime: "山城旅途・點心補給",
     encore: "日月潭紅茶與梅子餐",
     desc: "以地瓜製作外皮，包入鹹香餡料，呈現山城農產特色。",
-    img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1400&q=85",
+    img: "images/nataon.jpg",
     tags: ["山城點心", "農產入菜"],
     tip: "安排山城小旅行，品嚐以在地農產製作的點心。"
   },
@@ -110,7 +107,7 @@ const FOOD = {
     bestTime: "午餐・廟宇周邊",
     encore: "麻油雞與古坑咖啡",
     desc: "鴨肉切片鋪在白飯上，淋上香氣十足的醬汁。",
-    img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=85",
+    img: "images/yunlin.jpg",
     tags: ["庶民美食", "鹹香下飯"],
     tip: "到北港朝天宮周邊走走，尋找在地老店。"
   },
@@ -120,7 +117,7 @@ const FOOD = {
     bestTime: "早午晚餐皆宜・桃城招牌",
     encore: "砂鍋魚頭與方塊酥",
     desc: "細嫩火雞肉絲搭配雞油香氣與醬汁，是嘉義代表性米食。",
-    img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1400&q=85",
+    img: "images/chiayi-city.jpg",
     tags: ["嘉義招牌", "雞油香氣"],
     tip: "每家店的雞肉切法、油蔥與醬汁都有不同特色。"
   },
@@ -130,7 +127,7 @@ const FOOD = {
     bestTime: "午晚餐・漁港海味",
     encore: "阿里山高山茶與愛玉",
     desc: "沿海漁港盛產魚蝦貝類，以新鮮海味呈現嘉義沿海風土。",
-    img: "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1400&q=85",
+    img: "images/chiayi.jpg",
     tags: ["沿海鮮味", "漁港風土"],
     tip: "前往漁港周邊用餐，依季節選擇當令海鮮。"
   },
@@ -140,7 +137,7 @@ const FOOD = {
     bestTime: "清晨到上午・府城早餐",
     encore: "虱目魚粥與蝦捲",
     desc: "新鮮牛肉片以熱湯沖淋，湯頭清甜，常作為台南早餐。",
-    img: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=85",
+    img: "images/tainan.jpg",
     tags: ["府城早餐", "鮮甜湯品"],
     tip: "不少店家清晨營業，早起才能吃到最道地的早餐時光。"
   },
@@ -150,7 +147,7 @@ const FOOD = {
     bestTime: "午後到夜市・港都消暑",
     encore: "旗津海產與鹽埕米糕",
     desc: "新鮮木瓜與牛乳打成香濃飲品，是南台灣常見飲料。",
-    img: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=1400&q=85",
+    img: "images/kaoshung.jpeg",
     tags: ["人氣飲品", "香濃滑順"],
     tip: "搭配夜市小吃或海港散步，是很有南台灣感覺的組合。"
   },
@@ -160,7 +157,7 @@ const FOOD = {
     bestTime: "午晚餐・南國聚餐",
     encore: "東港黑鮪魚與綠豆蒜",
     desc: "豬腳滷至軟Q入味，搭配蒜蓉醬汁，風味濃厚。",
-    img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=85",
+    img: "images/pingtung.jpg",
     tags: ["經典名菜", "膠質Q彈"],
     tip: "可搭配客家粄條或其他客庄料理。"
   },
@@ -170,8 +167,7 @@ const FOOD = {
     bestTime: "豔陽午後・海島冰品",
     encore: "澎湖小卷米粉與黑糖糕",
     desc: "以澎湖仙人掌果實製作，色澤鮮豔，酸甜清爽。",
-    img: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=1400&q=85",
-    tags: ["離島甜品", "酸甜消暑"],
+    img:"images/ponghu.jpg",
     tip: "搭配海岸景點與漁港行程，享受澎湖慢旅行。"
   },
   "宜蘭縣": {
@@ -180,8 +176,7 @@ const FOOD = {
     bestTime: "下午茶・蘭陽旅途",
     encore: "糕渣與花生捲冰淇淋",
     desc: "使用三星蔥製作，餅皮煎得酥香，蔥味鮮明。",
-    img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1400&q=85",
-    tags: ["宜蘭名物", "蔥香酥脆"],
+    img: "images/yilan.jpg",
     tip: "三星蔥是宜蘭代表農產，還能找到蔥油餅、蔥麵包等變化。"
   },
   "花蓮縣": {
@@ -190,7 +185,7 @@ const FOOD = {
     bestTime: "下午到宵夜・市區散步",
     encore: "花蓮扁食與剝皮辣椒",
     desc: "小巧包子搭配蒜蓉醬油，是花蓮旅遊常見的經典小吃。",
-    img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1400&q=85",
+    img: "images/hualian.jpg",
     tags: ["花蓮小吃", "皮薄多汁"],
     tip: "市區散步時可安排包子、扁食等在地小吃。"
   },
@@ -200,7 +195,7 @@ const FOOD = {
     bestTime: "午餐・縱谷慢旅",
     encore: "釋迦冰品與東河包子",
     desc: "以優質米飯搭配排骨、滷蛋與配菜，展現縱谷米食特色。",
-    img: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1400&q=85",
+    img: "images/taiyung.jpg",
     tags: ["縱谷米食", "旅行便當"],
     tip: "搭配池上稻田與自行車路線，體驗慢活縱谷。"
   },
@@ -210,9 +205,7 @@ const FOOD = {
     bestTime: "清晨到上午・戰地早餐",
     encore: "金門牛肉乾與貢糖",
     desc: "米粒熬煮至綿密細緻，搭配肉片、魚丸等配料。",
-    img: "https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?auto=format&fit=crop&w=1400&q=85",
-    tags: ["金門早餐", "綿密暖胃"],
-    tip: "可搭配燒餅、油條，感受金門獨特的早餐文化。"
+    img: "images/keemen.jpg",
   },
   "連江縣": {
     region: "east",
@@ -220,7 +213,7 @@ const FOOD = {
     bestTime: "微涼夜晚・暖心麵食",
     encore: "馬祖漢堡（繼光餅）與魚麵",
     desc: "以馬祖老酒入湯，搭配麵線與配料，香氣溫潤。",
-    img: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1400&q=85",
+    img: "images/liamnjiang.jpg",
     tags: ["馬祖風味", "酒香麵食"],
     tip: "品嚐馬祖料理時，也能認識在地釀酒與飲食文化。"
   }
