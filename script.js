@@ -177,6 +177,7 @@ const FOOD = {
     encore: "糕渣與花生捲冰淇淋",
     desc: "使用三星蔥製作，餅皮煎得酥香，蔥味鮮明。",
     img: "images/yilan.jpg",
+    tags: ["宜蘭小吃", "蔥香酥脆"],
     tip: "三星蔥是宜蘭代表農產，還能找到蔥油餅、蔥麵包等變化。"
   },
   "花蓮縣": {
@@ -986,7 +987,6 @@ if (configReady && window.firebase) {
       firebase.initializeApp(FIREBASE_CONFIG);
     }
     db = firebase.database();
-    if ($("chat-status")) $("chat-status").textContent = "Firebase 即時同步連線中";
 
     db.ref("island-food-chat/messages")
       .limitToLast(80)
