@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#172d2a">
   <title>島嶼食光｜台灣美食地圖</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,11 +66,20 @@
             </div>
           </div>
           <div id="taiwan-map" role="img" aria-label="台灣縣市互動地圖"><div class="map-loading"></div></div>
-          <div class="map-legend"><span><i class="legend-dot north-dot"></i>北部</span><span><i class="legend-dot central-dot"></i>中部</span><span><i class="legend-dot south-dot"></i>南部</span><span><i class="legend-dot east-dot"></i>東部／離島</span></div>
+          <div class="map-legend">
+            <span><i class="legend-dot north-dot"></i>北部</span>
+            <span><i class="legend-dot central-dot"></i>中部</span>
+            <span><i class="legend-dot south-dot"></i>南部</span>
+            <span><i class="legend-dot east-dot"></i>東部／離島</span>
+          </div>
           <p class="map-source">行政界線資料：內政部國土測繪中心開放資料。地圖載入需連線。</p>
         </div>
         <aside class="county-sidebar">
-          <div class="sidebar-top"><span class="eyebrow dark">CHOOSE A COUNTY</span><h3 id="region-title">北部縣市</h3><p>也可以從下方清單選擇目的地。</p></div>
+          <div class="sidebar-top">
+            <span class="eyebrow dark">CHOOSE A COUNTY</span>
+            <h3 id="region-title">北部縣市</h3>
+            <p>也可以從下方清單選擇目的地。</p>
+          </div>
           <div class="county-list" id="county-list"></div>
           <div class="sidebar-foot"><span>目前選擇</span><strong id="selected-county">台北市</strong></div>
         </aside>
@@ -77,11 +87,20 @@
     </section>
 
     <section class="food-section section-wrap" id="food">
-      <div class="food-section-head"><div><div class="eyebrow dark">02 / LOCAL SIGNATURE</div><h2>今日的<em>在地滋味</em></h2></div><div class="food-counter" id="food-counter">01 <span>/ 22</span></div></div>
+      <div class="food-section-head">
+        <div><div class="eyebrow dark">02 / LOCAL SIGNATURE</div><h2>今日的<em>在地滋味</em></h2></div>
+        <div class="food-counter" id="food-counter">01 <span>/ 22</span></div>
+      </div>
       <article class="food-feature" id="food-feature-card">
-        <div class="food-image-wrap"><img id="food-image" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1400&q=85" alt="台灣在地美食"><div class="image-caption">A TASTE OF PLACE <span>✳</span></div></div>
+        <div class="food-image-wrap">
+          <img id="food-image" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1400&q=85" alt="台灣在地美食">
+          <div class="image-caption">A TASTE OF PLACE <span>✳</span></div>
+        </div>
         <div class="food-copy">
-          <div class="food-meta"><span id="food-region">NORTH · 北部</span><span id="food-best-time">BEST TIME · 日常巷弄</span></div>
+          <div class="food-meta">
+            <span id="food-region">NORTH · 北部</span>
+            <span id="food-best-time">BEST TIME · 日常巷弄</span>
+          </div>
           <div class="food-title-row">
             <h3 id="food-name">台北市・滷肉飯</h3>
             <button type="button" id="bookmark-food-btn" class="bookmark-btn" aria-pressed="false">☆ 加入口袋名單</button>
@@ -90,13 +109,19 @@
           <div class="food-encore" id="food-encore"><strong>同場加映：</strong><span id="food-encore-text">胡椒餅與傳統豆漿油條</span></div>
           <div class="food-tags"><span id="food-tag1">經典小吃</span><span id="food-tag2">巷弄日常</span></div>
           <div class="food-note"><b>✳ 在地小筆記</b><p id="food-tip">走進傳統市場與巷弄小店，感受每家店獨有的家傳風味。</p></div>
-          <div class="food-controls"><button id="prev-county" class="text-btn">← 上一縣市</button><button id="next-county" class="next-btn">下一縣市 <span>→</span></button></div>
+          <div class="food-controls">
+            <button id="prev-county" class="text-btn">← 上一縣市</button>
+            <button id="next-county" class="next-btn">下一縣市 <span>→</span></button>
+          </div>
         </div>
       </article>
     </section>
 
     <section class="directory-section section-wrap" id="directory">
-      <div class="section-heading"><div><div class="eyebrow dark">03 / THE FOOD DIRECTORY</div><h2>全台美食<em>口袋名單</em></h2></div><p>一次瀏覽全台 22 個縣市與離島，<br>點選卡片即可跳到美食介紹，也可收藏想吃的味道。</p></div>
+      <div class="section-heading">
+        <div><div class="eyebrow dark">03 / THE FOOD DIRECTORY</div><h2>全台美食<em>口袋名單</em></h2></div>
+        <p>一次瀏覽全台 22 個縣市與離島，<br>點選卡片即可跳到美食介紹，也可收藏想吃的味道。</p>
+      </div>
 
       <div class="saved-panel" id="saved-panel">
         <div class="saved-panel-head">
@@ -122,9 +147,17 @@
     </section>
 
     <section class="community-section section-wrap" id="community">
-      <div class="community-intro"><div class="eyebrow">04 / FOOD COMMUNITY</div><h2>好味道，<br><em>值得一起分享。</em></h2><p>把你的私房店家、旅行美食與下一站口袋名單，分享給所有愛吃的人。</p><div class="community-decoration">食<br>✳<br>記</div></div>
+      <div class="community-intro">
+        <div class="eyebrow">04 / FOOD COMMUNITY</div>
+        <h2>好味道，<br><em>值得一起分享。</em></h2>
+        <p>把你的私房店家、旅行美食與下一站口袋名單，分享給所有愛吃的人。</p>
+        <div class="community-decoration">食<br>✳<br>記</div>
+      </div>
       <div class="chat-card">
-        <div class="chat-head"><div><span class="live-dot"></span><strong>島民美食交流所</strong><small id="chat-status"></small></div><span class="chat-count">LIVE CHAT</span></div>
+        <div class="chat-head">
+          <div><span class="live-dot"></span><strong>島民美食交流所</strong><small id="chat-status"></small></div>
+          <span class="chat-count">LIVE CHAT</span>
+        </div>
         <div id="admin-controls" style="padding: 8px 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
           <button type="button" id="admin-login-btn">管理員登入</button>
           <button type="button" id="admin-logout-btn" style="display: none;">登出</button>
@@ -133,102 +166,113 @@
           </button>
           <span id="admin-status" style="font-size: 12px; opacity: 0.8;"></span>
         </div>
-        <div class="chat-messages" id="chat-messages"><div class="system-message">歡迎來到島民美食交流所！分享你的美食發現吧。</div></div>
-        <form class="chat-form" id="chat-form"><input id="chat-name" maxlength="16" placeholder="暱稱" required><input id="chat-input" maxlength="300" placeholder="今天吃到什麼好料？" required><button type="submit">送出訊息 ↗</button></form>
+        <div class="chat-messages" id="chat-messages">
+          <div class="system-message">歡迎來到島民美食交流所！分享你的美食發現吧。</div>
+        </div>
+        <form class="chat-form" id="chat-form">
+          <input id="chat-name" maxlength="16" placeholder="暱稱" required>
+          <input id="chat-input" maxlength="300" placeholder="今天吃到什麼好料？" required>
+          <button type="submit">送出訊息 ↗</button>
+        </form>
         <div class="chat-foot">請友善交流，愛大家。</div>
       </div>
     </section>
   </main>
-  <footer><a class="logo footer-logo" href="#"><span class="logo-mark">島</span><span>島嶼食光<small>TAIWAN FOOD JOURNAL</small></span></a><span>把台灣的好味道，記錄下來；帶您走回兒時那段回憶。</span><span>© 2026 ISLAND FOOD JOURNAL THEHANK45 G6</span></footer>
 
-<section class="recommend-section section-wrap" id="recommend">
-  <h2>今天想吃什麼？</h2>
+  <footer>
+    <a class="logo footer-logo" href="#"><span class="logo-mark">島</span><span>島嶼食光<small>TAIWAN FOOD JOURNAL</small></span></a>
+    <span>把台灣的好味道，記錄下來；帶您走回兒時那段回憶。</span>
+    <span>© 2026 ISLAND FOOD JOURNAL THEHANK45 G6</span>
+  </footer>
 
-  <select id="taste-select">
-    <option value="all">全部美食</option>
-    <option value="rice">米飯／主食</option>
-    <option value="snack">小吃／點心</option>
-    <option value="sweet">甜點／飲品</option>
-    <option value="soup">湯品／暖食</option>
-  </select>
+  <section class="recommend-section section-wrap" id="recommend">
+    <h2>今天想吃什麼？</h2>
 
-  <button type="button" id="recommend-btn">
-    幫我尋找美食
-  </button>
+    <select id="taste-select">
+      <option value="all">全部美食</option>
+      <option value="rice">米飯／主食</option>
+      <option value="snack">小吃／點心</option>
+      <option value="sweet">甜點／飲品</option>
+      <option value="soup">湯品／暖食</option>
+    </select>
 
-  <div id="recommend-result">
-    按下按鈕，開始尋找美食！
-  </div>
-</section>
-
-<!-- 美食小遊戲入口 -->
-<section class="games-entry" id="games">
-  <div class="games-entry-content">
-    <span class="games-tag">TAIWAN FOOD GAMES</span>
-    <h2>來玩點台灣味！</h2>
-    <p>用遊戲探索台灣各地特色美食。</p>
-    <button id="open-games-btn" class="games-open-btn">
-      🎮 開始美食遊戲
+    <button type="button" id="recommend-btn">
+      幫我尋找美食
     </button>
+
+    <div id="recommend-result">
+      按下按鈕，開始尋找美食！
+    </div>
+  </section>
+
+  <!-- 美食小遊戲入口 -->
+  <section class="games-entry" id="games">
+    <div class="games-entry-content">
+      <span class="games-tag">TAIWAN FOOD GAMES</span>
+      <h2>來玩點台灣味！</h2>
+      <p>用遊戲探索台灣各地特色美食。</p>
+      <button id="open-games-btn" class="games-open-btn">
+        🎮 開始美食遊戲
+      </button>
+    </div>
+  </section>
+
+  <!-- 遊戲視窗 -->
+  <div id="game-modal" class="game-modal">
+    <div class="game-panel">
+      <button id="close-games-btn" class="game-close">✕</button>
+
+      <div class="game-heading">
+        <span>ISLAND FOOD GAMES</span>
+        <h2>島嶼美食遊樂園</h2>
+        <p>一起探索台灣的美味！</p>
+      </div>
+
+      <div class="game-tabs">
+        <button class="game-tab active" data-game="quiz">美食猜猜樂</button>
+        <button class="game-tab" data-game="memory">記憶翻牌</button>
+        <button class="game-tab" data-game="spin">美食扭蛋</button>
+      </div>
+
+      <!-- 猜猜樂 -->
+      <div class="game-content active" id="game-quiz">
+        <div class="game-info">
+          <span>🍜 美食知識挑戰</span>
+          <span id="quiz-score">得分：0</span>
+        </div>
+        <h3 id="quiz-question">準備好挑戰了嗎？</h3>
+        <p id="quiz-hint">根據提示猜猜這是哪個縣市！</p>
+        <div id="quiz-options" class="quiz-options"></div>
+        <p id="quiz-feedback"></p>
+        <button id="quiz-next" class="game-action-btn">開始挑戰</button>
+      </div>
+
+      <!-- 記憶翻牌 -->
+      <div class="game-content" id="game-memory">
+        <div class="game-info">
+          <span>🧠 美食記憶挑戰</span>
+          <span id="memory-count">配對：0 / 6</span>
+        </div>
+        <p>找出相同的美食卡片！</p>
+        <div id="memory-grid" class="memory-grid"></div>
+        <button id="memory-restart" class="game-action-btn">重新開始</button>
+      </div>
+
+      <!-- 美食扭蛋 -->
+      <div class="game-content" id="game-spin">
+        <div class="gacha-machine">
+          <div class="gacha-ball" id="gacha-result" aria-live="polite">🎰</div>
+          <h3>今天吃什麼？</h3>
+          <p id="gacha-name">讓美食扭蛋幫你決定！</p>
+          <p id="gacha-county"></p>
+          <button id="gacha-spin" class="game-action-btn">
+            ✨ 抽出今日美食
+          </button>
+        </div>
+      </div>
+
+    </div>
   </div>
-</section>
-
-<!-- 遊戲視窗 -->
-<div id="game-modal" class="game-modal">
-  <div class="game-panel">
-    <button id="close-games-btn" class="game-close">✕</button>
-
-    <div class="game-heading">
-      <span>ISLAND FOOD GAMES</span>
-      <h2>島嶼美食遊樂園</h2>
-      <p>一起探索台灣的美味！</p>
-    </div>
-
-    <div class="game-tabs">
-      <button class="game-tab active" data-game="quiz">美食猜猜樂</button>
-      <button class="game-tab" data-game="memory">記憶翻牌</button>
-      <button class="game-tab" data-game="spin">美食扭蛋</button>
-    </div>
-
-    <!-- 猜猜樂 -->
-    <div class="game-content active" id="game-quiz">
-      <div class="game-info">
-        <span>🍜 美食知識挑戰</span>
-        <span id="quiz-score">得分：0</span>
-      </div>
-      <h3 id="quiz-question">準備好挑戰了嗎？</h3>
-      <p id="quiz-hint">根據提示猜猜這是哪個縣市！</p>
-      <div id="quiz-options" class="quiz-options"></div>
-      <p id="quiz-feedback"></p>
-      <button id="quiz-next" class="game-action-btn">開始挑戰</button>
-    </div>
-
-    <!-- 記憶翻牌 -->
-    <div class="game-content" id="game-memory">
-      <div class="game-info">
-        <span>🧠 美食記憶挑戰</span>
-        <span id="memory-count">配對：0 / 6</span>
-      </div>
-      <p>找出相同的美食卡片！</p>
-      <div id="memory-grid" class="memory-grid"></div>
-      <button id="memory-restart" class="game-action-btn">重新開始</button>
-    </div>
-
-    <!-- 美食扭蛋 -->
-    <div class="game-content" id="game-spin">
-      <div class="gacha-machine">
-        <div class="gacha-ball" id="gacha-result">🍡</div>
-        <h3>今天吃什麼？</h3>
-        <p id="gacha-name">讓美食扭蛋幫你決定！</p>
-        <p id="gacha-county"></p>
-        <button id="gacha-spin" class="game-action-btn">
-          ✨ 抽出今日美食
-        </button>
-      </div>
-    </div>
-
-  </div>
-</div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>

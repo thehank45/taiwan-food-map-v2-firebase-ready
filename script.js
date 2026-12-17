@@ -1,23 +1,24 @@
-const FOOD = {
- 
-"臺北市": {
-  region: "north",
-  food: "滷肉飯",
-  bestTime: "全天候・巷弄日常",
-  encore: "胡椒餅與傳統豆漿油條",
-  desc: "醬香濃郁的滷肉搭配熱騰騰白飯，是台灣最具代表性的日常美味。",
-  img: "images/taipei.jpg",
-  tags: ["經典小吃", "巷弄日常"],
-  tip: "走進傳統市場與巷弄小店，感受每家店獨有的家傳風味。"
-},
+const FALLBACK_FOOD_IMG =
+  "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1400&q=85";
 
+const FOOD = {
+  "臺北市": {
+    region: "north",
+    food: "滷肉飯",
+    bestTime: "全天候・巷弄日常",
+    encore: "胡椒餅與傳統豆漿油條",
+    desc: "醬香濃郁的滷肉搭配熱騰騰白飯，是台灣最具代表性的日常美味。",
+    img: "images/taipei.jpg",
+    tags: ["經典小吃", "巷弄日常"],
+    tip: "走進傳統市場與巷弄小店，感受每家店獨有的家傳風味。"
+  },
   "新北市": {
     region: "north",
     food: "淡水阿給",
     bestTime: "午後散步・老街時光",
     encore: "淡水魚丸湯與鐵蛋",
     desc: "油豆腐包入冬粉，以魚漿封口，再淋上甜辣醬，是淡水經典小吃。",
-    img:"images/new-taipei.jpg",
+    img: "images/new-taipei.jpg",
     tags: ["淡水名物", "古早滋味"],
     tip: "到淡水老街散步，搭配魚丸湯一起品嚐。"
   },
@@ -167,7 +168,8 @@ const FOOD = {
     bestTime: "豔陽午後・海島冰品",
     encore: "澎湖小卷米粉與黑糖糕",
     desc: "以澎湖仙人掌果實製作，色澤鮮豔，酸甜清爽。",
-    img:"images/ponghu.jpg",
+    img: "images/ponghu.jpg",
+    tags: ["海島冰品", "消暑甜品"],
     tip: "搭配海岸景點與漁港行程，享受澎湖慢旅行。"
   },
   "宜蘭縣": {
@@ -207,6 +209,8 @@ const FOOD = {
     encore: "金門牛肉乾與貢糖",
     desc: "米粒熬煮至綿密細緻，搭配肉片、魚丸等配料。",
     img: "images/keemen.jpg",
+    tags: ["戰地早餐", "綿密粥品"],
+    tip: "到金門老街品嚐熱騰騰的廣東粥，感受悠閒早晨。"
   },
   "連江縣": {
     region: "east",
@@ -265,7 +269,6 @@ let geoLayer = null;
 let featureByCounty = {};
 let isSpinningRandom = false;
 
-// 台灣本島預設中心與放大層級（數值越高越放大，可依容器大小微調為 8 或 8.5）
 const MAIN_ISLAND_CENTER = [23.68, 120.92];
 const MAIN_ISLAND_ZOOM = 8;
 
@@ -276,8 +279,8 @@ const regionColor = {
   east: "#75917c"
 };
 
-// ===== 日／夜間模式（18:00 - 06:00 自動夜間模式 + 手動切換 + 模式狀態提示） =====
-let manualOverride = null; // null 表示跟隨自動排程；boolean 表示本時段手動覆蓋（true=深色, false=淺色）
+// ===== 日／夜間模式 =====
+let manualOverride = null;
 let lastPeriodKey = null;
 
 function isNightSchedule(date = new Date()) {
@@ -445,7 +448,7 @@ function triggerRandomFood(scrollToFood = true) {
 $("random-food-btn")?.addEventListener("click", () => triggerRandomFood(true));
 $("map-random-btn")?.addEventListener("click", () => triggerRandomFood(false));
 
-// ===== 口袋名單收藏（localStorage）+ 吃貨成就稱號 + 地圖／索引連動 =====
+// ===== 口袋名單收藏（localStorage） =====
 const SAVED_STORAGE_KEY = "island_food_saved_counties_v1";
 let savedCounties = loadSavedCounties();
 let searchQuery = "";
@@ -660,7 +663,6 @@ function selectCounty(name, fromClick = true) {
   renderFood();
   if (map && fromClick && featureByCounty[name]) {
     const layer = featureByCounty[name];
-    // 點選縣市時放大至較高層級（maxZoom: 9）
     map.fitBounds(layer.getBounds(), { padding: [20, 20], maxZoom: 9 });
   }
   if (geoLayer) geoLayer.setStyle(styleFeature);
@@ -669,6 +671,8 @@ function selectCounty(name, fromClick = true) {
 function renderFood() {
   const d = FOOD[selectedCounty];
   if (!d) return;
+  const tags = Array.isArray(d.tags) && d.tags.length ? d.tags : ["在地風味", "特色美食"];
+
   if ($("selected-county")) $("selected-county").textContent = selectedCounty.replace("臺", "台");
   if ($("food-region")) $("food-region").textContent = REGIONS[d.region].en + " · " + REGIONS[d.region].label;
   if ($("food-best-time")) $("food-best-time").textContent = "BEST TIME · " + (d.bestTime || "在地日常");
@@ -684,8 +688,8 @@ function renderFood() {
     imgEl.src = d.img || FALLBACK_FOOD_IMG;
     imgEl.alt = selectedCounty + d.food;
   }
-  if ($("food-tag1")) $("food-tag1").textContent = d.tags[0];
-  if ($("food-tag2")) $("food-tag2").textContent = d.tags[1];
+  if ($("food-tag1")) $("food-tag1").textContent = tags[0] || "在地風味";
+  if ($("food-tag2")) $("food-tag2").textContent = tags[1] || tags[0] || "特色美食";
   if ($("food-tip")) $("food-tip").textContent = d.tip;
   const all = Object.keys(FOOD);
   const idx = all.indexOf(selectedCounty);
@@ -790,7 +794,7 @@ ensureThemeToggleButton();
 applyThemeState(false);
 setInterval(() => applyThemeState(false), 60 * 1000);
 
-// 真正縣市界線 GeoJSON：來源為內政部國土測繪中心開放資料的整理發布。
+// 真正縣市界線 GeoJSON
 const GEOJSON_URL = "https://geo.maderaojen.me/datasets/tw-counties/releases/v1/2026-08-07.1/data.geojson";
 
 function featureName(f) {
@@ -873,7 +877,7 @@ async function initMap() {
     return;
   }
   map = L.map("taiwan-map", {
-    scrollWheelZoom: true, // 允許滑鼠滾輪放大／縮小
+    scrollWheelZoom: true,
     zoomControl: true,
     attributionControl: true
   }).setView(MAIN_ISLAND_CENTER, MAIN_ISLAND_ZOOM);
@@ -885,7 +889,6 @@ async function initMap() {
     const data = await res.json();
     geoLayer = L.geoJSON(data, { style: styleFeature, onEachFeature }).addTo(map);
 
-    // 不再用包含外島的全域 fitBounds 把台灣本島拉小，改以本島中心與放大層級呈現
     resetMapZoom();
     map.invalidateSize();
 
@@ -916,7 +919,6 @@ const FIREBASE_CONFIG = {
   appId: "1:328575753627:web:6574930f9ac8ff8676953e"
 };
 
-// 管理員帳號 User UID
 const ADMIN_UID = "3F8kCpausPWGAJa4DNJV2lCgex52";
 
 const messagesEl = $("chat-messages");
@@ -1076,13 +1078,10 @@ $("chat-form")?.addEventListener("submit", async (e) => {
 });
 
 // ========================================
-// 修正版：幫我尋找美食
+// 幫我尋找美食
 // ========================================
-
 document.addEventListener("click", function (event) {
-
   const button = event.target.closest("#recommend-btn");
-
   if (!button) return;
 
   const select = document.getElementById("taste-select");
@@ -1093,10 +1092,8 @@ document.addEventListener("click", function (event) {
     return;
   }
 
-  // 取得選擇的美食類型
   const choice = select.value;
 
-  // 分類美食
   function getCategory(data) {
     const text = [
       data.food || "",
@@ -1107,20 +1104,16 @@ document.addEventListener("click", function (event) {
     if (/冰|餅|糕|糖|奶茶|甜|飲品/.test(text)) {
       return "sweet";
     }
-
     if (/湯|粥|羹|麵線/.test(text)) {
       return "soup";
     }
-
     if (/飯|便當|米粉|粄條/.test(text)) {
       return "rice";
     }
-
     return "snack";
   }
 
-  // 篩選符合條件的美食
-  const foods = Object.entries(FOOD).filter(([name, data]) => {
+  const foods = Object.entries(FOOD).filter(([, data]) => {
     return choice === "all" || getCategory(data) === choice;
   });
 
@@ -1129,15 +1122,11 @@ document.addEventListener("click", function (event) {
     return;
   }
 
-  // 隨機抽出一道美食
-  const [county, data] =
-    foods[Math.floor(Math.random() * foods.length)];
-
-  // 清空舊結果
+  const [county, data] = foods[Math.floor(Math.random() * foods.length)];
   result.innerHTML = "";
 
   const title = document.createElement("h3");
-  title.textContent = county + "・" + data.food;
+  title.textContent = county.replace("臺", "台") + "・" + data.food;
 
   const description = document.createElement("p");
   description.textContent = data.desc || "探索這道在地美食！";
@@ -1151,14 +1140,10 @@ document.addEventListener("click", function (event) {
 
   openButton.addEventListener("click", function () {
     selectCounty(county, true);
-
-    document.getElementById("food")
-      ?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("food")?.scrollIntoView({ behavior: "smooth" });
   });
 
   result.append(title, description, tip, openButton);
-
-  console.log("美食推薦成功：", county, data.food);
 });
 
 /* =====================================
@@ -1177,7 +1162,7 @@ document.addEventListener("click", function (event) {
     return;
   }
 
-  const $ = id => document.getElementById(id);
+  const $ = (id) => document.getElementById(id);
 
   let quizScore = 0;
   let currentAnswer = "";
@@ -1189,38 +1174,42 @@ document.addEventListener("click", function (event) {
   let memoryLocked = false;
 
   const foodEmojis = ["🍜", "🥟", "🍡", "🍚", "🍰", "🧋"];
+  const GACHA_IDLE_ICON = "🔮";
 
   function getFoodData() {
     if (typeof FOOD === "undefined" || !FOOD) return [];
 
-    return Object.entries(FOOD).map(([county, data]) => {
-      if (typeof data === "string") {
+    return Object.entries(FOOD)
+      .map(([county, data]) => {
+        if (typeof data === "string") {
+          return {
+            county,
+            food: data,
+            encore: "",
+            tip: "",
+            img: ""
+          };
+        }
+
+        data = data || {};
+
         return {
           county,
-          food: data,
-          encore: "",
-          tip: ""
+          food: Array.isArray(data.food)
+            ? data.food.join("、")
+            : (data.food || data.name || "在地特色美食"),
+          encore: data.encore || "",
+          tip: data.tip || "",
+          img: data.img || ""
         };
-      }
-
-      data = data || {};
-
-      return {
-        county,
-        food: Array.isArray(data.food)
-          ? data.food.join("、")
-          : (data.food || data.name || "在地特色美食"),
-        encore: data.encore || "",
-        tip: data.tip || ""
-      };
-    }).filter(item => item.county);
+      })
+      .filter((item) => item.county);
   }
 
   function randomItem(array) {
     return array[Math.floor(Math.random() * array.length)];
   }
 
-  // 開啟與關閉遊戲
   openBtn.addEventListener("click", () => {
     modal.classList.add("show");
     document.body.style.overflow = "hidden";
@@ -1228,7 +1217,7 @@ document.addEventListener("click", function (event) {
 
   closeBtn.addEventListener("click", closeGame);
 
-  modal.addEventListener("click", event => {
+  modal.addEventListener("click", (event) => {
     if (event.target === modal) closeGame();
   });
 
@@ -1237,18 +1226,17 @@ document.addEventListener("click", function (event) {
     document.body.style.overflow = "";
   }
 
-  document.addEventListener("keydown", event => {
+  document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeGame();
   });
 
-  // 遊戲切換
-  document.querySelectorAll(".game-tab").forEach(tab => {
+  document.querySelectorAll(".game-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
-      document.querySelectorAll(".game-tab").forEach(item => {
+      document.querySelectorAll(".game-tab").forEach((item) => {
         item.classList.remove("active");
       });
 
-      document.querySelectorAll(".game-content").forEach(item => {
+      document.querySelectorAll(".game-content").forEach((item) => {
         item.classList.remove("active");
       });
 
@@ -1262,7 +1250,6 @@ document.addEventListener("click", function (event) {
   // =====================================
   // 1. 縣市美食猜猜樂
   // =====================================
-
   function startQuiz() {
     const data = getFoodData();
 
@@ -1280,24 +1267,21 @@ document.addEventListener("click", function (event) {
 
     const clue = answer.encore || answer.tip || answer.food;
 
-    $("quiz-question").textContent =
-      "以下提示最有可能是哪個縣市？";
-
+    $("quiz-question").textContent = "以下提示最有可能是哪個縣市？";
     $("quiz-hint").textContent = "💡 " + clue;
     $("quiz-score").textContent = "得分：" + quizScore;
     $("quiz-feedback").textContent = "";
 
     const wrongAnswers = data
-      .filter(item => item.county !== currentAnswer)
+      .filter((item) => item.county !== currentAnswer)
       .sort(() => Math.random() - 0.5)
       .slice(0, 3);
 
-    const options = [answer, ...wrongAnswers]
-      .sort(() => Math.random() - 0.5);
+    const options = [answer, ...wrongAnswers].sort(() => Math.random() - 0.5);
 
     $("quiz-options").innerHTML = "";
 
-    options.forEach(item => {
+    options.forEach((item) => {
       const button = document.createElement("button");
       button.className = "quiz-option";
       button.textContent = item.county;
@@ -1319,7 +1303,7 @@ document.addEventListener("click", function (event) {
 
     const buttons = $("quiz-options").querySelectorAll("button");
 
-    buttons.forEach(item => {
+    buttons.forEach((item) => {
       item.disabled = true;
 
       if (item.textContent === currentAnswer) {
@@ -1332,11 +1316,9 @@ document.addEventListener("click", function (event) {
       $("quiz-feedback").textContent = "🎉 答對了！獲得 10 分！";
       $("quiz-feedback").style.color = "#36834d";
 
-      // 答對後嘗試收藏縣市
       try {
         if (typeof toggleSaveCounty === "function") {
-          if (typeof isCountySaved !== "function" ||
-              !isCountySaved(currentAnswer)) {
+          if (typeof isCountySaved !== "function" || !isCountySaved(currentAnswer)) {
             toggleSaveCounty(currentAnswer);
           }
         }
@@ -1345,8 +1327,7 @@ document.addEventListener("click", function (event) {
       }
     } else {
       button.classList.add("wrong");
-      $("quiz-feedback").textContent =
-        "再接再厲！正確答案是「" + currentAnswer + "」";
+      $("quiz-feedback").textContent = "再接再厲！正確答案是「" + currentAnswer + "」";
       $("quiz-feedback").style.color = "#bd5555";
     }
 
@@ -1358,7 +1339,6 @@ document.addEventListener("click", function (event) {
   // =====================================
   // 2. 美食記憶翻牌
   // =====================================
-
   function startMemory() {
     const grid = $("memory-grid");
 
@@ -1418,8 +1398,7 @@ document.addEventListener("click", function (event) {
 
         matchedPairs++;
 
-        $("memory-count").textContent =
-          "配對：" + matchedPairs + " / 6";
+        $("memory-count").textContent = "配對：" + matchedPairs + " / 6";
 
         flippedCards = [];
         memoryLocked = false;
@@ -1449,6 +1428,37 @@ document.addEventListener("click", function (event) {
   // =====================================
   // 3. 今日美食扭蛋
   // =====================================
+  function getFoodEmojiByItem(item) {
+    const text = `${item.food} ${item.encore || ""}`;
+    if (/冰|餅|糕|糖|奶茶|牛乳|甜|豆花/.test(text)) return "🧋";
+    if (/湯|粥|羹|麵線/.test(text)) return "🍲";
+    if (/飯|便當|米粉|粄條|肉圓|豬腳/.test(text)) return "🍚";
+    if (/包子|阿給|三明治|蔥油餅|豆干/.test(text)) return "🥟";
+    return "🍜";
+  }
+
+  function renderGachaResult(ball, item) {
+    const displayCounty = item.county.replace("臺", "台");
+    const emoji = getFoodEmojiByItem(item);
+
+    ball.innerHTML = "";
+    if (item.img) {
+      const img = document.createElement("img");
+      img.src = item.img;
+      img.alt = `${displayCounty}・${item.food}`;
+      img.style.width = "100%";
+      img.style.height = "100%";
+      img.style.objectFit = "cover";
+      img.style.borderRadius = "50%";
+      img.onerror = () => {
+        ball.innerHTML = "";
+        ball.textContent = emoji;
+      };
+      ball.appendChild(img);
+    } else {
+      ball.textContent = emoji;
+    }
+  }
 
   $("gacha-spin").addEventListener("click", () => {
     const data = getFoodData();
@@ -1462,6 +1472,8 @@ document.addEventListener("click", function (event) {
     const ball = $("gacha-result");
 
     button.disabled = true;
+    ball.innerHTML = "";
+    ball.textContent = GACHA_IDLE_ICON;
     ball.classList.add("spinning");
 
     $("gacha-name").textContent = "正在尋找今日美食……";
@@ -1469,25 +1481,23 @@ document.addEventListener("click", function (event) {
 
     setTimeout(() => {
       const result = randomItem(data);
+      const displayCounty = result.county.replace("臺", "台");
 
       ball.classList.remove("spinning");
-      ball.textContent = randomItem(foodEmojis);
+      renderGachaResult(ball, result);
 
-      $("gacha-name").textContent = result.food;
-      $("gacha-county").textContent =
-        "📍 推薦縣市：" + result.county;
+      $("gacha-name").textContent = `${displayCounty}・${result.food}`;
+      $("gacha-county").textContent = "📍 推薦縣市：" + displayCounty;
+
+      if (typeof selectCounty === "function") {
+        selectCounty(result.county, false);
+      }
 
       button.disabled = false;
-
-      // 抽出美食後切換到該縣市
       button.textContent = "再抽一次";
-
       button.dataset.county = result.county;
     }, 1000);
   });
 
-  // 初始化
   startMemory();
-
-  console.log("🎮 島嶼美食小遊戲已載入！");
 })();
